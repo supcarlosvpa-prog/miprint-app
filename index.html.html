@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M.iPrint</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <meta name="theme-color" content="#111827">
+  <style>
+    :root {
+      --preto: #111827;
+      --cinza-escuro: #1F2937;
+      --cinza-borda: #374151;
+      --amarelo: #D97706;
+      --vermelho: #B91C1C;
+      --texto: #F9FAFB;
+    }
+    * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: var(--preto);
+      color: var(--texto);
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background: var(--cinza-escuro);
+      border-bottom: 2px solid var(--amarelo);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--amarelo);
+    }
+    .abas {
+      display: flex;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--preto);
+      border-bottom: 1px solid var(--cinza-borda);
+      overflow-x: auto;
+    }
+    .aba {
+      border: 1px solid var(--cinza-borda);
+      background: var(--cinza-escuro);
+      color: var(--texto);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .aba.ativa {
+      background: var(--vermelho);
+      border-color: var(--amarelo);
+      color: #FFFFFF;
+    }
+    .palco {
+      flex: 1;
+      position: relative;
+      min-height: 0;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: none;
+      background: #FFFFFF;
+    }
+    iframe.ativa { display: block; }
+    .vazio {
+      display: none;
+      height: 100%;
+      padding: 28px 20px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .vazio.ativa { display: flex; }
+    .badge {
+      background: var(--amarelo);
+      color: var(--preto);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .btn-externo {
+      background: var(--vermelho);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="./icon-512.png" alt="Logo M.iPrint">
+      <span>M.iPrint</span>
+    </div>
+    <a id="link-externo" class="btn-externo" target="_blank" rel="noopener noreferrer" href="https://script.google.com/macros/s/AKfycbxL39myZqN8EfxTDbjlFv82716RIhWhlEbGHpWvkgpsf-Eeaf-YZjie7Pi86DeL8mqchw/exec">
+      Abrir em tela cheia
+    </a>
+  </header>
+
+  <nav class="abas" aria-label="Sistemas M.iPrint">
+    <button class="aba ativa" data-aba="decl" onclick="trocarAba('decl', this)">Declarações</button>
+    <button class="aba" data-aba="sis2" onclick="trocarAba('sis2', this)">Sistema 2</button>
+    <button class="aba" data-aba="sis3" onclick="trocarAba('sis3', this)">Sistema 3</button>
+  </nav>
+
+  <main class="palco">
+    <iframe
+      id="frame-decl"
+      class="ativa"
+      src="https://script.google.com/macros/s/AKfycbxL39myZqN8EfxTDbjlFv82716RIhWhlEbGHpWvkgpsf-Eeaf-YZjie7Pi86DeL8mqchw/exec"
+      allow="clipboard-write"
+    ></iframe>
+
+    <div id="vazio-sis2" class="vazio">
+      <span class="badge">Espaço reservado</span>
+      <h2>Sistema 2</h2>
+      <p>Quando você colar o link <code>/exec</code> desse sistema em <code>SISTEMAS</code>, ele abre direto nesta aba.</p>
+    </div>
+
+    <div id="vazio-sis3" class="vazio">
+      <span class="badge">Espaço reservado</span>
+      <h2>Sistema 3</h2>
+      <p>Quando você colar o link <code>/exec</code> desse sistema em <code>SISTEMAS</code>, ele abre direto nesta aba.</p>
+    </div>
+  </main>
+
+  <script>
+    const SISTEMAS = {
+      decl: {
+        nome: "Declarações",
+        url: "https://script.google.com/macros/s/AKfycbxL39myZqN8EfxTDbjlFv82716RIhWhlEbGHpWvkgpsf-Eeaf-YZjie7Pi86DeL8mqchw/exec",
+        frameId: "frame-decl",
+        vazioId: null
+      },
+      sis2: {
+        nome: "Sistema 2",
+        url: "",
+        frameId: null,
+        vazioId: "vazio-sis2"
+      },
+      sis3: {
+        nome: "Sistema 3",
+        url: "",
+        frameId: null,
+        vazioId: "vazio-sis3"
+      }
+    };
+
+    function trocarAba(chave, botao) {
+      document.querySelectorAll(".aba").forEach(b => b.classList.remove("ativa"));
+      if (botao) botao.classList.add("ativa");
+
+      document.querySelectorAll("iframe, .vazio").forEach(el => el.classList.remove("ativa"));
+
+      const cfg = SISTEMAS[chave];
+      if (!cfg) return;
+
+      if (cfg.frameId) {
+        document.getElementById(cfg.frameId).classList.add("ativa");
+      }
+      if (cfg.vazioId) {
+        document.getElementById(cfg.vazioId).classList.add("ativa");
+      }
+
+      const linkExt = document.getElementById("link-externo");
+      if (cfg.url) {
+        linkExt.href = cfg.url;
+        linkExt.style.display = "inline-block";
+      } else {
+        linkExt.style.display = "none";
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
